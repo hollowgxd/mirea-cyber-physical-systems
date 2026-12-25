@@ -1,0 +1,15 @@
+
+cp7.o:	file format elf32-littlearm
+
+Sections:
+Idx Name            Size     VMA      Type
+  0                 00000000 00000000 
+  1 .strtab         00000085 00000000 
+  2 .text           00000094 00000000 TEXT
+  3 .ARM.exidx      00000018 00000000 DATA
+  4 .rel.ARM.exidx  00000018 00000000 
+  5 .comment        00000016 00000000 
+  6 .note.GNU-stack 00000000 00000000 
+  7 .ARM.attributes 00000041 00000000 
+  8 .llvm_addrsig   00000000 00000000 
+  9 .symtab         00000070 00000000 

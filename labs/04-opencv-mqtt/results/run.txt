@@ -1,0 +1,12 @@
+00: red=0.0000 LED=0 green=0.0000 LED=0
+01: red=0.0150 LED=0 green=0.0000 LED=0
+02: red=0.0250 LED=0 green=0.0000 LED=0
+03: red=0.0300 LED=1 green=0.0000 LED=0
+04: red=0.0262 LED=1 green=0.0391 LED=1
+05: red=0.0225 LED=1 green=0.0391 LED=1
+06: red=0.0200 LED=0 green=0.0391 LED=1
+07: red=0.0194 LED=0 green=0.0391 LED=1
+08: red=0.0375 LED=1 green=0.0391 LED=1
+09: red=0.0042 LED=0 green=0.0000 LED=0
+10: red=0.0000 LED=0 green=0.0000 LED=0
+PASS: 11 frames, 30 messages received; no missing topic or value.

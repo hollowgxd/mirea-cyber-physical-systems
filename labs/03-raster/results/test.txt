@@ -1,0 +1,12 @@
+test_bounds (test_raster.RasterTest.test_bounds) ... ok
+test_bridge (test_raster.RasterTest.test_bridge) ... ok
+test_empty (test_raster.RasterTest.test_empty) ... ok
+test_exact_threshold (test_raster.RasterTest.test_exact_threshold) ... ok
+test_point (test_raster.RasterTest.test_point) ... ok
+test_random (test_raster.RasterTest.test_random) ... ok
+test_solid (test_raster.RasterTest.test_solid) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.292s
+
+OK

@@ -1,0 +1,4 @@
+Axis: left departures=2 right departures=2 jog=40 stop=20 PASS
+LCD: moves=16 writes=33 pos=14 PASS
+Path: points=6 iterations=600 x=416 y=400 both=216 PASS
+PASS: limits, simultaneous switches, homing timeout, wrap, 1260 segments, reverse, capacity

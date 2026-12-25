@@ -1,0 +1,5 @@
+WRITE addr=48 reg=02 bytes=14 00 ACK
+1000 ms 24.5000 degC
+2000 ms -0.5000 degC
+3000 ms NACK, sample invalid
+4000 ms 25.0000 degC

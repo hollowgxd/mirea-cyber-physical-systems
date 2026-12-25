@@ -1,0 +1,2 @@
+PID PASS: 13211 points
+Monitor PASS: 10 cases, transitions raw/MA5/hysteresis: 20 2 2

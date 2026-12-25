@@ -1,0 +1,1 @@
+PASS: 11 frame states, 8 LED messages and 3 invalid values.

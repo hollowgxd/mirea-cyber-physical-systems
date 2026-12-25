@@ -1,0 +1,2 @@
+Cortex-M3 / Thumb / Unicorn: PASS, assertions = 405
+Model only; no physical I/O. Soft float: Python binary32 hooks.

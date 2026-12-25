@@ -1,0 +1,2 @@
+Cortex-M3 / Thumb / Unicorn: PASS, assertions = 24
+Model only; no physical I/O.

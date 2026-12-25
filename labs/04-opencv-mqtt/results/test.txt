@@ -1,0 +1,11 @@
+test_green (test_detector.Check.test_green) ... ok
+test_impulse (test_detector.Check.test_impulse) ... ok
+test_invalid (test_detector.Check.test_invalid) ... ok
+test_neutral (test_detector.Check.test_neutral) ... ok
+test_publish_changes (test_detector.Check.test_publish_changes) ... ok
+test_wrap (test_detector.Check.test_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.007s
+
+OK

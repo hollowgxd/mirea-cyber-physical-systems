@@ -1,0 +1,2 @@
+Cortex-M3 / Thumb / Unicorn: PASS, assertions = 18
+Model only; no physical I/O. FAT16 medium: mapped RAM, 16 MiB.

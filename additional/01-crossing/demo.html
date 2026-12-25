@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Светофор с запросом перехода</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;background:#f1f5f4;color:#142e3b;margin:0}main{max-width:920px;margin:4vh auto;padding:24px}h1{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.03em}p{margin:8px 0 18px}.tag{font-weight:bold;font-size:12px;letter-spacing:.13em;color:#007569}section{display:flex;flex-wrap:wrap;gap:12px}.box{border:1px solid #d5e0df;background:white;border-radius:20px;padding:24px;flex:1 1 270px}#stage{background:#102b38;color:white;display:grid;place-items:center;min-height:320px}canvas{display:block;width:100%;height:auto;max-width:440px;image-rendering:pixelated;background:#000;aspect-ratio:4/3}output,small{display:block;font:14px/1.55 ui-monospace,monospace;font-variant-numeric:tabular-nums;margin:10px 0;color:#415c67}button{border:none;background:#006c60;color:white;padding:.75em 1.2em;border-radius:9px;font:inherit;cursor:pointer;margin:8px 4px 0 0}#reset{color:#334d56;background:#edf2f2}input{width:100%;accent-color:#00766a}label{display:block;font-weight:600;margin:12px 0}.signals{display:flex;align-items:end;gap:32px;text-align:center}.signal{padding:10px;margin-bottom:12px;background:#06151a;border-radius:24px;display:grid;gap:12px}.led{display:block;width:57px;height:57px;border-radius:50%;background:#293c45;margin:auto}.lit{background:var(--tone);box-shadow:0 0 16px var(--tone)}#buzz{min-height:28px;color:#8ce5dc;font-family:monospace;margin:10px 0}footer{font-size:13px;color:#476570;margin-top:18px}</style></head>
+<body><main><div class="tag">КИБЕРФИЗИЧЕСКИЕ СИСТЕМЫ · ОФЛАЙН</div><h1>Светофор с запросом перехода</h1><p>Интерактивная модель C++ · logic.h → WebAssembly</p>
+<section><div class="box" id="stage"><div class="signals"><div><div class="signal"><i class="led" style="--tone:#ff5852"></i><i class="led" style="--tone:#ffc558"></i><i class="led" style="--tone:#21da8c"></i></div>Машины</div><div><div class="signal"><i class="led" style="--tone:#ff5852"></i><i class="led" style="--tone:#21da8c"></i></div>Пешеходы</div></div><div id="buzz"></div></div><div class="box"><label>Потенциометр · A0<input type="range" min="0" max="1023" value="512" id="pot"></label><label>Скорость модели<select id="speed"><option value="1">× 1</option><option value="4">× 4</option></select></label><button type="button" id="act">Действие</button><button type="button" id="reset">Сброс</button><output id="out">Загрузка модуля…</output></div></section>
+<footer>Вычисления происходят в браузере. Это не Wokwi и не измерение на аппаратуре. Внешние соединения и звук не используются.</footer></main>
+<script>
+// По короткому имени находим элемент управления с данным id.
+const $=id=>document.getElementById(id);
+// Сброс перезагружает страницу и возвращает модель в исходное состояние.
+$('reset').onclick=()=>location.reload();
+WebAssembly.instantiate(Uint8Array.from(atob('AGFzbQEAAAABFQNgA39/fwF/YAR/f39/AX9gAX8BfwMEAwABAgUDAQACBggBfwFBoIgECwcXAwZtZW1vcnkCAANydW4AAARpbmZvAAIK5AMDFwBBgIiAgAAgACABQQBHIAIQgYCAgAALnQMBA38jgICAgABBIGshBAJAIAAtAAkiBSACRg0AIAAgATYCDCAAIAI6AAkgAiEFCwJAIAUgAC0ACkYNACABIAAoAgxrQRlJDQAgACAFOgAKIAVFDQAgACgCAEEDRg0AIABBAToACAsgBEHoBzYCECAEQbgXNgIIIARCiKeAgID6ATcDACAEIAAoAhAiBjYCDAJAIAEgACgCBGsiBSAEIAAoAgAiAkECdGooAgBJDQACQAJAAkACQAJAAkACQAJAIAIOAwABAgMLQQEhAgwFC0ECIQIMBAsgAC0ACEEBRw0BQQMhAiAAQQM2AgAgAEEAOgAIIAAgA0H/ByADQf8HSRtBiCdsQf8HbkGIJ2oiBjYCEAwECyACQX5xQQJHDQELQQQhAgwBC0EAIQILIAAgAjYCAAsgACABNgIEQQAhBQtBDCEAAkACQAJAAkACQCACDgQEAwEAAgtBESEAAkAgBiAFa0HQD0sNACAFQfoBbkEEdEEQcUERcyEACyAAQSBBACAFQfQDcEHGAEkbcg8LQQkPC0ELDwtBCiEACyAACysAAkAgAA0AQQAoAoCIgIAADwtBAC0AiIiAgABBACgCkIiAgAAgAEEBRhsLCxsBAEGACAsUAAAAAAAAAAAAAAAAAAAAAIgTAAA='),
+// Каждый символ после декодирования становится одним байтом программы WebAssembly.
+c=>c.charCodeAt(0))).then(
+// После загрузки модуля берём функции run и info из скомпилированного demo.cpp.
+({instance})=>{
+const {run,info}=instance.exports;let clock=0,down=0;const now=performance.now();
+// Считаем кнопку нажатой 70 мс. Это дольше интервала подавления дребезга.
+$('act').onclick=()=>{down=clock+70};
+$('act').textContent='Запросить переход';
+let mask=0,t=0;
+
+// Выполняем за одну миллисекунду столько шагов, сколько задано переключателем скорости.
+// Последняя маска хранит огни и звук.
+function sample(c){for(let i=0;i<Number($('speed').value);i++)mask=run(t++,+(c<down),+$('pot').value)}
+
+// Выводим на страницу фазу, время и принятую заявку. Чтение info не меняет фазу.
+function show(){
+ document.querySelectorAll('.led').forEach(
+// Проверяем бит i в маске и подсвечиваем только соответствующий ему огонь.
+(el,i)=>el.classList.toggle('lit',!!(mask&(1<<i))));
+ $('buzz').textContent=(mask&32)?'Импульс зуммера':'';
+ $('out').textContent=(t/1000).toFixed(2)+' с · '+['Зелёный','Жёлтый','Красный','Переход','Подготовка'][info(0)]+' · A0='+$('pot').value+(info(1)?' · Запрос принят':'')+(info(0)===3?' · Фаза '+info(2)+' мс':'');
+}
+
+// Догоняем часы браузера порциями не больше 500 мс и запрашиваем следующий кадр. Модель шагает
+// по 1 мс, даже если экран обновляется реже.
+function tick(){let until=Math.min(clock+500,Math.floor(performance.now()-now));while(clock<=until)sample(clock++);show();requestAnimationFrame(tick);}tick();
+}).catch(
+// Если WebAssembly не запустился, показываем причину в поле результата.
+e=>$('out').textContent='Ошибка: '+e.message)</script></body></html>

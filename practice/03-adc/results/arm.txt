@@ -1,0 +1,16 @@
+
+cp3.o:	file format elf32-littlearm
+
+Sections:
+Idx Name            Size     VMA      Type
+  0                 00000000 00000000 
+  1 .strtab         000000d2 00000000 
+  2 .text           000000b0 00000000 TEXT
+  3 .rel.text       00000060 00000000 
+  4 .ARM.exidx      00000008 00000000 DATA
+  5 .rel.ARM.exidx  00000008 00000000 
+  6 .comment        00000016 00000000 
+  7 .note.GNU-stack 00000000 00000000 
+  8 .ARM.attributes 00000041 00000000 
+  9 .llvm_addrsig   00000000 00000000 
+ 10 .symtab         000000c0 00000000 

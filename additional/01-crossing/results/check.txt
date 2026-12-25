@@ -1,0 +1,5 @@
+mode=0 walk_ms=0 bursts=0 dark_ms=0 PASS
+mode=1 walk_ms=5000 bursts=10 dark_ms=1000 PASS
+mode=2 walk_ms=7502 bursts=16 dark_ms=1000 PASS
+mode=3 walk_ms=10000 bursts=20 dark_ms=1000 PASS
+PASS: wrap, 1024 positions, 88004 ticks
